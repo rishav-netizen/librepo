@@ -560,7 +560,7 @@ check_signature(const gchar * sig_buf, ssize_t sig_buf_len, const gchar * data, 
         return FALSE;
     }
     const guint8 * const signing_keyid = pgpDigParamsSignID(signature_dig_params);
-    gchar * signing_key_pkts;
+    g_autofree gchar * signing_key_pkts = NULL;
     size_t signing_key_pkts_len;
     pgpDigParams signing_key_dig_params = NULL;
     gboolean ret = FALSE;
